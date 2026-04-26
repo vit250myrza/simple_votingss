@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Создать опрос - Simple Votings{% endblock %}
+
+{% block content %}
+    <div class="content-section">
+        <h1 class="page-title">Создать новое голосование</h1>
+        <div class="content-box">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                <label class="form-label">Название голосования</label>
+                <input type="text" class="form-input" name="question" placeholder="Введите название" required>
+                </div>
+
+                <div id="choices-container">
+                    <label class="form-label">Варианты ответа</label>
+                    <input type="text" class="form-label" name="choices" required><br>
+                    <input type="text" class="form-label" name="choices" required><br>
+                </div>
+                <button type="button" onclick="addChoice()">Добавить ещё вариант</button><br><br>
+
+                <input type="checkbox" name="is_multiple_choice" id="is_multiple_choice">
+                <label for="is_multiple_choice">Разрешить множественный выбор</label><br><br>
+
+                <button type="submit">Создать опрос</button>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        function addChoice() {
+            const container = document.getElementById('choices-container');
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'choices';
+            container.appendChild(input);
+            container.appendChild(document.createElement('br'));
+        }
+    </script>
+{% endblock %}

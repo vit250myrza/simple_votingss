@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Список голосований - VotePlatform{% endblock %}
+
+{% block content %}
+    <div class="content-section">
+        <h1 class="page-title">ГОЛОСОВАНИЯ</h1>
+        <div class="content-box">
+            <h2 class="subtitle">доступные голосования</h2>
+            <ul>
+                {% for poll in Polls %}
+                    <li>
+                        <a href="{% url 'vote-details' poll.pk %}" class="form-label">{{ poll.question }}</a>
+                    </li>
+                {% empty %}
+                    <li>Пока нет доступных голосований.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Список жалоб - Simple Votings{% endblock %}
+
+{% block content %}
+    <div class="content-section">
+        <h1 class="page-title">Список жалоб</h1>
+        <div class="content-box">
+            <p>Страница списка жалоб.</p>
+            <ul>
+                {% for complaint in Complaints %}
+                    <li>
+                        <!-- <a href="{% url 'complaint-details' poll.pk %}"></a> -->
+                            {{ Complaints.title }}
+                    </li>
+                {% empty %}
+                    <li>Пока нет жалоб.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

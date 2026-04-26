@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Мой профиль - VotePlatform{% endblock %}
+
+{% block content %}
+<div class="content-section">
+    <h1 class="page-title">ПРОФИЛЬ</h1>
+    
+    {% if user.is_authenticated %}
+    <!-- Если пользователь авторизован -->
+    <div class="content-box">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <div style="font-size: 48px; color: var(--primary); margin-bottom: 10px;">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h2 style="color: var(--secondary); margin-bottom: 5px;">{{ user.login }}</h2>
+            <p style="color: var(--gray);">ID: {{ user.user_id }}</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+            <div style="background: rgba(74, 111, 165, 0.1); padding: 15px; border-radius: 10px; text-align: center;">
+                <h4 style="color: var(--primary); margin-bottom: 5px;">
+                    <i class="fas fa-vote-yea"></i> Голосований создано
+                </h4>
+                <p style="font-size: 24px; font-weight: bold; color: var(--secondary);">
+                    {{ created_polls|default:"0" }}
+                </p>
+            </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+            <div style="background: rgba(74, 111, 165, 0.1); padding: 15px; border-radius: 10px; text-align: center;">
+                <h4 style="color: var(--primary); margin-bottom: 5px;">
+                    <i class="fas fa-vote-yea"></i> В скольки проучавствовал
+                </h4>
+                <p style="font-size: 24px; font-weight: bold; color: var(--secondary);">
+                    {{ poll_votes|default:"0" }}
+                </p>
+            </div>
+            
+            <div style="background: rgba(255, 107, 107, 0.1); padding: 15px; border-radius: 10px; text-align: center;">
+                <h4 style="color: var(--accent); margin-bottom: 5px;">
+                    <i class="fas fa-exclamation-triangle"></i> Жалоб
+                </h4>
+                <p style="font-size: 24px; font-weight: bold; color: var(--accent);">
+                    {{ user_complaints|default:"0" }}
+                </p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <form method="POST" action="{% url 'logout_view' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> ВЫЙТИ
+                </button>
+            </form>
+        </div>
+    </div>
+    
+
+    
+    {% else %}
+    <!-- Если пользователь не авторизован -->
+    <div class="content-box">
+        <h2 class="subtitle" style="text-align: center; border: none;">ДОСТУП К ПРОФИЛЮ</h2>
+        
+        <div class="auth-buttons">
+            <a href="{% url 'login_view' %}" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i> ВОЙТИ
+            </a>
+            <div style="text-align: center; width: 100%; margin: 20px 0; color: var(--gray);">или</div>
+            <a href="{% url 'register_view' %}" class="btn btn-secondary">
+                <i class="fas fa-user-plus"></i> ЗАРЕГИСТРИРОВАТЬСЯ
+            </a>
+        </div>
+        
+        <p style="text-align: center; margin-top: 20px; color: var(--gray);">
+            <i class="fas fa-info-circle"></i> Для доступа к профилю необходима авторизация
+        </p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
